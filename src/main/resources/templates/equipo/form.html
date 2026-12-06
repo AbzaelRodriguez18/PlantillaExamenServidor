@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario Equipo</title>
+</head>
+<body>
+
+<h1 th:text="${EquipoDTO.id == null ? 'Crear equipo' : 'Editar equipo'}"></h1>
+
+<form th:action="@{/equipo/guardar}"
+      th:object="${EquipoDTO}"
+      method="post">
+
+    <input type="hidden" th:field="*{id}">
+
+    <label>Nombre:</label>
+    <input type="text" th:field="*{nombre}">
+    <span th:errors="*{nombre}"></span>
+    <br>
+
+    <label>Fecha Fundacion:</label>
+    <input type="date" th:field="*{fechaFundacion}">
+    <span th:errors="*{fechaFundacion}"></span>
+    <br>
+
+
+    <label>Liga:</label>
+    <select th:field="*{Liga}">
+        <option value="">Selecciona La Liga</option>
+        <option value="Primera">Primera</option>
+        <option value="Segunda">Segunda</option>
+        <option value="Tercera">Tercera</option>
+    </select>
+    <span th:errors="*{Liga}"></span>
+    <br>
+
+
+
+    <button type="submit"
+            th:text="${EquipoDTO.id == null ? 'Crear' : 'Actualizar'}">
+    </button>
+
+</form>
+
+<a th:href="@{/equipo}">Volver</a>
+
+</body>
+</html>

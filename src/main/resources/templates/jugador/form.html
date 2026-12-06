@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario Equipo</title>
+</head>
+<body>
+<a class="btn btn-primary btn-sm" th:href="@{/}">Menu Principal</a>
+<h1 th:text="${JugadorDTO.dni == null ? 'Crear jugador' : 'Editar jugador'}"></h1>
+<p th:if="${equipos.empty}">Para dar de alta un jugador, <a th:href="@{/equipo/create}">crea primero un equipo</a>.</p>
+<form th:action="@{/jugador/guardar}"
+      th:object="${JugadorDTO}"
+      method="post">
+
+    <label>DNI :</label>
+    <input type="text" th:field="*{dni}">
+    <span th:errors="*{dni}"></span>
+    <br>
+
+    <label>Nombre:</label>
+    <input type="text" th:field="*{nombre}">
+    <span th:errors="*{nombre}"></span>
+    <br>
+
+    <label>Salario:</label>
+    <input type="number" th:field="*{salario}">
+    <span th:errors="*{salario}"></span>
+    <br>
+
+    <label>Dorsal:</label>
+    <input type="number" th:field="*{dorsal}">
+    <span th:errors="*{dorsal}"></span>
+    <br>
+
+
+    <label>Equipos:</label>
+    <select th:field="*{equipoId}" multiple>
+        <option th:each="equipo : ${equipos}"
+                th:value="${equipo.id}"
+                th:text="${equipo.nombre}">
+        </option>
+    </select>
+    <span th:errors="*{equipoId}"></span>
+    <br>
+
+    <button type="submit"
+            th:text="${JugadorDTO.dni == null ? 'Crear' : 'Actualizar'}">
+    </button>
+
+</form>
+
+<a th:href="@{/jugador}">Volver</a>
+
+</body>
+</html>
