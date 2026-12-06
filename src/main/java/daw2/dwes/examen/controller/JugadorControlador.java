@@ -79,7 +79,6 @@ public class JugadorControlador {
         return "redirect:/jugador";
     }
 
-    // FORMULARIO EDITAR
     @GetMapping("/edit/{dni}")
     public String editarJugador(@PathVariable String dni, Model model) {
 

@@ -17,4 +17,16 @@ public interface JugadorRepository extends JpaRepository<Jugador, String> {
           """)
     List<Jugador> encontrarpornombreoequipo(@Param("busqueda") String busqueda);
 
+
+//    // @Query("""
+//    //        SELECT p FROM Player p
+//    //        WHERE LOWER(p.name) LIKE CONCAT(LOWER(:prefix), '%')
+//    //           OR LOWER(p.team.name) LIKE CONCAT(LOWER(:prefix), '%')
+//    //        ORDER BY p.name
+//    //        """)
+//    //List<Player> findByNameOrTeamPrefix(@Param("prefix") String prefix);
+//
+//    List<Player> findByNameStartingWithIgnoreCaseOrTeam_NameStartingWithIgnoreCaseOrderByNameAsc(
+//            String playerPrefix, String teamPrefix);
+
 }

@@ -17,12 +17,12 @@
 
     <label>Nombre:</label>
     <input type="text" th:field="*{nombre}">
-    <span th:errors="*{nombre}"></span>
+    <span th:errors="*{nombre}" style="color: red;"></span>
     <br>
 
     <label>Fecha Fundacion:</label>
     <input type="date" th:field="*{fechaFundacion}">
-    <span th:errors="*{fechaFundacion}"></span>
+    <span th:errors="*{fechaFundacion}" style="color: red;"></span>
     <br>
 
 
@@ -33,7 +33,7 @@
         <option value="Segunda">Segunda</option>
         <option value="Tercera">Tercera</option>
     </select>
-    <span th:errors="*{Liga}"></span>
+    <span th:errors="*{Liga}" style="color: red;"></span>
     <br>
 
 

@@ -15,22 +15,22 @@
 
     <label>DNI :</label>
     <input type="text" th:field="*{dni}">
-    <span th:errors="*{dni}"></span>
+    <span th:errors="*{dni}" style="color: red;"></span>
     <br>
 
     <label>Nombre:</label>
     <input type="text" th:field="*{nombre}">
-    <span th:errors="*{nombre}"></span>
+    <span th:errors="*{nombre}" style="color: red;"></span>
     <br>
 
     <label>Salario:</label>
     <input type="number" th:field="*{salario}">
-    <span th:errors="*{salario}"></span>
+    <span th:errors="*{salario}" style="color: red;"></span>
     <br>
 
     <label>Dorsal:</label>
     <input type="number" th:field="*{dorsal}">
-    <span th:errors="*{dorsal}"></span>
+    <span th:errors="*{dorsal}" style="color: red;"></span>
     <br>
 
 
@@ -41,7 +41,7 @@
                 th:text="${equipo.nombre}">
         </option>
     </select>
-    <span th:errors="*{equipoId}"></span>
+    <span th:errors="*{equipoId}" style="color: red;"></span>
     <br>
 
     <button type="submit"
